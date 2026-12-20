@@ -172,12 +172,12 @@
         return '<div class="toggle-row"><div><div style="font-size:15px;font-weight:600">' + tg[1] + '</div><div class="sub" style="margin-top:2px">' + tg[2] + '</div></div>' +
           '<button class="pill' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-act="flip" data-f="' + tg[0] + '">' + (on ? 'Yes' : 'Not yet') + '</button></div>';
       }).join('') + '</section></div><div class="col">' +
-      '<div class="grid2"><section class="card" style="padding:14px"><div class="label">Social media</div>' +
-      '<div class="big-num" style="color:' + (d.socialMin > c.limit ? 'var(--amber)' : 'var(--text)') + '">' + d.socialMin + ' min</div><div class="sub">Limit ' + c.limit + ' min</div>' +
-      '<div class="stepper"><button aria-label="Remove 5 minutes" data-act="bump" data-f="socialMin" data-by="-5">−</button><button aria-label="Add 5 minutes" data-act="bump" data-f="socialMin" data-by="5">+</button></div></section>' +
-      '<section class="card" style="padding:14px"><div class="label">Pages read</div><div class="big-num">' + d.pages + '</div>' +
-      '<div class="sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(c.reading ? c.reading.title : 'All books read!') + '</div>' +
-      '<div class="stepper"><button aria-label="Remove 5 pages" data-act="bump" data-f="pages" data-by="-5">−</button><button aria-label="Add 5 pages" data-act="bump" data-f="pages" data-by="5">+</button></div></section></div>' +
+      '<div class="grid2"><section class="card" style="padding:14px"><label class="label" for="socialMin">Social media (min)</label>' +
+      '<input class="field num-input' + (d.socialMin > c.limit ? ' over' : '') + '" id="socialMin" data-d="socialMin" type="number" inputmode="numeric" min="0" placeholder="0" value="' + (d.socialMin || '') + '">' +
+      '<div class="sub" id="social-sub">Limit ' + c.limit + ' min</div></section>' +
+      '<section class="card" style="padding:14px"><label class="label" for="pages">Pages read</label>' +
+      '<input class="field num-input" id="pages" data-d="pages" type="number" inputmode="numeric" min="0" placeholder="0" value="' + (d.pages || '') + '">' +
+      '<div class="sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(c.reading ? c.reading.title : 'All books read!') + '</div></section></div>' +
       '<section class="opt money"><div class="head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FC8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>' +
       '<div style="flex:1"><div class="title">Update balances?</div><div class="sub">' + (lm ? 'Last updated ' + nice(lm.date) : 'Not set yet') + '</div></div>' +
       '<button class="small-btn' + (ui.money ? ' on' : '') + '" aria-expanded="' + ui.money + '" data-act="money">' + (ui.money ? 'Close' : 'Update') + '</button></div>' + moneyOpen + '</section>' +
@@ -334,6 +334,10 @@
       ui.draft.steps = el.value;
       var c = calc(), b = $('#steps-bar');
       if (b) b.style.width = pct(num(el.value), Math.round(c.stepsTarget / c.daysInYear)) + '%';
+    }
+    if (el.getAttribute && el.getAttribute('data-d') && ui.draft) {
+      ui.draft[el.getAttribute('data-d')] = Math.max(0, parseInt(el.value, 10) || 0);
+      if (el.id === 'socialMin') el.classList.toggle('over', ui.draft.socialMin > calc().limit);
     }
     if (el.getAttribute && el.getAttribute('data-j') && ui.jdraft) ui.jdraft[el.getAttribute('data-j')] = el.value;
   });

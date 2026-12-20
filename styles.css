@@ -19,6 +19,7 @@ h1 { margin: 6px 0 0; font-family: "Space Grotesk", Inter, sans-serif; font-size
 header.top > div:first-child { min-width: 0; }
 h2 { margin: 6px 0 0; font-family: "Space Grotesk", Inter, sans-serif; font-size: 20px; font-weight: 700; }
 main { flex: 1; padding: 4px 20px calc(100px + var(--safe-b)); display: flex; flex-direction: column; gap: 12px; }
+.col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .card { background: var(--card); border-radius: 16px; padding: 16px; }
 .card.tight { padding: 4px 16px; }
 .label { font-size: 13px; color: var(--muted); font-weight: 500; }
@@ -44,6 +45,8 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
 .stepper { display: flex; gap: 8px; margin-top: 10px; }
 .stepper button { flex: 1; height: 44px; border-radius: 12px; border: 1px solid var(--fieldline); background: transparent; font-size: 20px; }
 .stepper button + button { background: #2A2F38; border-color: #2A2F38; }
+.num-input { margin: 8px 0 6px; height: 52px; font-family: "Space Grotesk", Inter, sans-serif; font-size: 26px; font-weight: 700; border-radius: 12px; padding: 0 12px; }
+.num-input.over { color: var(--amber); border-color: var(--amber); }
 .big-num { font-family: "Space Grotesk", Inter, sans-serif; font-size: 26px; font-weight: 700; margin-top: 2px; }
 
 .cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; border-radius: 16px; border: 0; background: var(--lime); color: var(--bg); font-size: 16px; font-weight: 700; text-decoration: none; }

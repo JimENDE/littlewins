@@ -1,5 +1,5 @@
 /* Little Wins service worker: keeps the app opening instantly and offline. */
-var CACHE = 'little-wins-v1';
+var CACHE = 'little-wins-v4';
 var SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
